@@ -9,6 +9,6 @@ for(const key of [0,1,2,3,4,'hit','correct','wrong','combo','lose','victory']){
 const sound=read('sound.js').replace('/*SOUND_BANK*/',()=>JSON.stringify(assets))
 const page=read('index.html').replace('/*CSS*/',()=>read('style.css').replace('PIXEL_FONT',require('./pixel')()))
   .replace('LESSON',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
-  .replace('/*ENGINE*/',()=>read('game.js')).replace('/*UI*/',()=>[sound,...['art.js','arenas.js','fighters.js','winter.js','motion.js','ui.js'].map(read)].join('\n'))
+  .replace('/*ENGINE*/',()=>read('game.js')).replace('/*UI*/',()=>[sound,...['art.js','arenas.js','fighters.js','winter.js','fantasy.js','motion.js','ui.js'].map(read)].join('\n'))
 fs.mkdirSync('dist',{recursive:true})
 fs.writeFileSync('dist/BrainCombat.html',page)

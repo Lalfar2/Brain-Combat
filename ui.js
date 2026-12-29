@@ -65,8 +65,12 @@ function animateStage(){
  }
  sceneryFrame=requestAnimationFrame(frame)
 }
-const names=['Искра','Шторм','Бамбук','Оникс','Дед Мороз','Снегурочка','Снеговик','Олень']
-const sprites=names.map((_,i)=>i<4?fighterArt(i):winterArt(i-4))
+const names=[
+ ['Искра','Spark'],['Шторм','Storm'],['Бамбук','Bamboo'],['Оникс','Onyx'],
+ ['Дед Мороз','Father Frost'],['Снегурочка','Snow Maiden'],['Снеговик','Snowman'],['Олень','Reindeer'],
+ ['Рыцарь','Knight'],['Маг','Mage'],['Лучник','Archer'],['Дракон','Dragon']
+]
+const sprites=names.map((_,i)=>renderHero(i))
 function avatar(n){
  return `<img class="avatar" src="${typeof n==='string'?n:sprites[n]}">`
 }
@@ -186,7 +190,7 @@ function pick(){
  const i=heroes.length
  screen(header(button('back',tr('← Назад','← Back')))+`<div class="pick"><h2 style="color:var(--${i?'red':'blue'})">${tr('Игрок','Player')} ${i+1} • ${i?tr('справа','right'):tr('слева','left')}</h2>
  ${tr('Выберите бойца или нарисуйте своего','Choose a fighter or draw your own')}
- <div class="cards">${names.map((n,j)=>button('hero'+j,avatar(j)+tr(n,['Spark','Storm','Bamboo','Onyx','Father Frost','Snow Maiden','Snowman','Reindeer'][j]))).join('')}</div>
+ <div class="cards">${names.map((n,j)=>button('hero'+j,avatar(j)+tr(...n))).join('')}</div>
  ${button('draw',tr('✎ Нарисовать бойца','✎ Draw a fighter'),'primary')}</div>`)
  on('back',()=>{if(i){heroes.pop();pick()}else home()})
  names.forEach((_,j)=>on('hero'+j,()=>choose(j)))

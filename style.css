@@ -121,17 +121,18 @@ canvas{margin:0;width:min(76vh,51vw);height:min(76vh,51vw);flex:none;border:0;ou
 @font-face{font-family:Pixel;src:url(data:font/ttf;base64,PIXEL_FONT) format('truetype');font-weight:100 1000}
 :root,.logo,h2,.side,.count,.question,.answers,.edit{font-family:Pixel,"Segoe UI",sans-serif;letter-spacing:0}
 :root{font-size:clamp(16px,1.23vw,32px)}
-.cards{gap:.75em;margin:2vh 0}
-.cards .avatar{height:18vh;margin-bottom:.4em}
-.cards button{padding:.6em .3em}
+.cards{gap:1.2vh .75em;margin:1.5vh 0}
+.cards .avatar{height:14vh;margin-bottom:.25em}
+.cards button{padding:.4em .3em .55em}
 .cards button:nth-child(n+5){background:linear-gradient(#15244a,#214569);border-color:#72c9de}
-.pick{margin:2vh auto;padding:1em}
+.cards button:nth-child(n+9){background:radial-gradient(ellipse at bottom,#853e36,#331b32);border-color:#e2a44e;color:#ffe8a5}
+.pick{margin:1.5vh auto;padding:1.5vh 1em}
 .pick h2{font-size:1.55em}
 .panel .row button{padding-inline:.8em}
 .panel small{font-size:.95em;line-height:1.35}
 .edit,.result,.studio{line-height:1.4}
 .side strong{font-size:1.8vw}
-@media(max-height:750px){.cards .avatar{height:16vh}}
+@media(max-height:750px){.cards .avatar{height:12vh}}
 .level{font:inherit;color:var(--gold);background:#0b122b;border:2px solid #495c89;padding:.65em 1em;min-height:48px;cursor:pointer}
 .setup{margin:1.5vh auto;padding:1.6vh 1.3em;width:min(94%,64em)}
 .setup h2{font-size:1.45em;margin:0}

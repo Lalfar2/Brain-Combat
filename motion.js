@@ -48,11 +48,16 @@ function pixelLimb(g,x,y,u,v,r,color){
  }
 }
 const sheets=new Map()
+function renderHero(hero,p,action,index){
+ if(hero<4)return fighterArt(hero,p)
+ if(hero<8)return winterArt(hero-4,p)
+ return fantasyArt(hero-8,p,action,index)
+}
 function spriteFrame(hero,action,index){
  const key=hero+':'+action+':'+index
  if(!sheets.has(key)){
    const p=poses[action][index]
-   const canvas=hero<4?fighterArt(hero,p):winterArt(hero-4,p)
+   const canvas=renderHero(hero,p,action,index)
    sheets.set(key,canvas.toDataURL())
  }
  return sheets.get(key)
