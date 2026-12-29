@@ -10,8 +10,10 @@ async function verify(){
  page.setDefaultTimeout(4000)
  await page.addInitScript(()=>{
    window.clips=[]
+   window.tracks=new Set()
    const start=AudioBufferSourceNode.prototype.start
    AudioBufferSourceNode.prototype.start=function(...args){
+     if(this.loop)tracks.add(this.buffer.getChannelData(0).slice(2205,2305).join(','))
      clips.push({loop:this.loop,duration:this.buffer.duration,rate:this.playbackRate.value,delay:(args[0]||0)-this.context.currentTime})
      window.audioCtx=this.context
      return start.apply(this,args)
@@ -27,11 +29,12 @@ async function verify(){
  assert.equal(await page.inputValue('[data-bus=music]'),'20')
  await click('#closeSound')
  await click('#play');await click('#hero0');await click('#hero2')
- for(let i=0;i<4;i++){
+ for(let i=0;i<5;i++){
    await click('#stage'+i)
    await page.waitForFunction(n=>clips.filter(x=>x.loop).length>=n,i+1)
  }
  assert.ok(await page.evaluate(()=>clips.filter(c=>c.loop).every(c=>Math.abs(c.duration-32)<.1)))
+ assert.equal(await page.evaluate(()=>tracks.size),5)
  await click('#start')
  await page.waitForSelector('.answers button',{timeout:5000})
  await click('#pause')
@@ -51,7 +54,7 @@ async function verify(){
  assert.equal(cues.filter(c=>Math.abs(c.delay-.18)<.02).length,2)
  assert.equal(new Set(cues.map(c=>c.duration)).size,6)
  assert.deepEqual(errors,[])
- console.log('Four music loops and six cues decoded. Volume, pause, resume and strike timing passed.')
+ console.log('Five distinct music loops and six cues decoded. Volume, pause, resume and strike timing passed.')
  }finally{await browser.close()}
 }
 verify().catch(e=>{console.error(e);process.exitCode=1})

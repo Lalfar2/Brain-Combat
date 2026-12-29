@@ -33,7 +33,8 @@ const stages=[
  {name:['Закат над городом','Sunset City'],art:arenaArt(),draw:arenaArt},
  {name:['Новый год','New Year'],art:landscape('winter'),snow:true},
  {name:['Лесной храм','Forest Temple'],art:landscape('temple'),draw:landscape.bind(null,'temple')},
- {name:['Вулкан','Volcano'],art:landscape('volcano'),draw:landscape.bind(null,'volcano')}
+ {name:['Вулкан','Volcano'],art:landscape('volcano'),draw:landscape.bind(null,'volcano')},
+ {name:['Логово дракона',"Dragon's Lair"],art:landscape('dragon'),draw:landscape.bind(null,'dragon')}
 ]
 let stage=0
 function backdrop(index){

@@ -7,13 +7,13 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Brain Combat — Установка")]
 [assembly: AssemblyProduct("Brain Combat")]
-[assembly: AssemblyVersion("1.5.1.0")]
-[assembly: AssemblyFileVersion("1.5.1.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyFileVersion("1.6.0.0")]
 
 sealed class Setup : Form
 {
     const string Game = "BrainCombat.html";
-    const string Description = "Brain Combat 1.5.1";
+    const string Description = "Brain Combat 1.6.0";
     readonly string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BrainCombat");
     readonly string link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Brain Combat.lnk");
     string Target { get { return Path.Combine(folder, Game); } }
@@ -40,7 +40,7 @@ sealed class Setup : Form
         Color mint = Color.FromArgb(85, 235, 192);
         Controls.Add(new Label { Text = "BRAIN COMBAT", Font = new Font("Segoe UI", 22, FontStyle.Bold),
             Bounds = new Rectangle(24, 20, 335, 50), ForeColor = mint });
-        Controls.Add(new Label { Text = "ВЕРСИЯ  1.5.1", Bounds = new Rectangle(368, 37, 140, 26) });
+        Controls.Add(new Label { Text = "ВЕРСИЯ  1.6.0", Bounds = new Rectangle(368, 37, 140, 26) });
         Controls.Add(new Label { Text = "Игра откроется в вашем браузере через ярлык на рабочем столе. Интернет для игры не требуется.",
             Bounds = new Rectangle(28, 82, 465, 60) });
         Controls.Add(new Label { Text = "Папка игры", ForeColor = mint, Bounds = new Rectangle(28, 149, 465, 24) });
