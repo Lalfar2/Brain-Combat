@@ -2,7 +2,13 @@
 
 Аркадная викторина для двух игроков за одним сенсорным экраном. Учитель готовит задания, а ученики выбирают бойцов, рисуют своих персонажей и отвечают на вопросы каждый на своей половине. Игра работает без регистрации и интернета.
 
-## Скачать игру
+## Играть онлайн
+
+[**Открыть Brain Combat**](https://lalfar2.github.io/Brain-Combat/) · [Проверить одновременные касания](https://lalfar2.github.io/Brain-Combat/check.html)
+
+Откройте ссылку на панели и нажмите «На весь экран». Для загрузки веб-версии нужен интернет. Выберите готовую разминку или нажмите «Импорт вопросов» и откройте свой JSON. Наборы из браузера на другом компьютере не переносятся автоматически.
+
+## Играть без интернета
 
 [**Скачать комплект для Windows (ZIP)**](https://github.com/Lalfar2/Brain-Combat/releases/latest/download/BrainCombat.zip) · [Отдельный HTML](https://github.com/Lalfar2/Brain-Combat/releases/latest/download/BrainCombat.html) · [Установщик Windows](https://github.com/Lalfar2/Brain-Combat/releases/latest/download/BrainCombat-Setup.exe)
 

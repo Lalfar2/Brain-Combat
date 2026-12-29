@@ -35,3 +35,9 @@
 !/audio/lose.wav
 !/audio/victory.wav
 !/audio/wrong.wav
+!/docs/
+/docs/*
+!/docs/.nojekyll
+!/docs/index.html
+!/docs/check.html
+!/.gitattributes

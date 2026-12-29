@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Brain Combat · Проверка панели</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1024;color:#fff;margin:0;padding:4vh 5vw;font:600 clamp(17px,1.6vw,44px)/1.4 'Segoe UI',sans-serif;text-align:center}
+h1{font-size:1.6em;margin:.3em 0}b{color:#ffdb58}p{margin:.5em auto 1em}
+main{display:flex;gap:3vw;touch-action:none;user-select:none}
+section{display:grid;place-content:center;width:50%;height:40vh;border:4px solid currentColor;font-size:1.5em;background:#152c4a;color:#62efff}
+section+section{background:#361f37;color:#ff9a89}
+section.held{color:#161932;background:#ffdb58}
+output{display:block;min-height:2em;margin:2vh 0}output.ok{color:#7df0b1}
+button,a{font:inherit;display:inline-block;border:none;padding:.7em 1em;color:white;background:#29385d;text-decoration:none;cursor:pointer;touch-action:manipulation}
+a{background:#ffdb58;color:#141427}
+</style>
+<body>
+<b>BRAIN COMBAT</b>
+<h1>Проверка одновременных касаний</h1>
+<p>Коснитесь левого поля и, не отпуская его, нажмите пальцем на правое.</p>
+<main><section>Игрок 1</section><section>Игрок 2</section></main>
+<output aria-live="polite">Ожидаем касания двух пальцев</output>
+<button>Повторить</button> <a href="./">Перейти к игре →</a>
+<script>
+const pads=[...document.querySelectorAll('section')]
+const result=document.querySelector('output')
+const touches=new Map()
+function redraw(){
+ const active=new Set(touches.values())
+ pads.forEach(p=>p.classList.toggle('held',active.has(p)))
+ if(active.size===2){
+   result.className='ok'
+   result.textContent='Успешно! Браузер принял два касания одновременно.'
+ }else if(!result.className){
+   result.textContent=active.size?'Удерживайте палец и коснитесь второго поля':'Ожидаем касания двух пальцев'
+ }
+}
+for(const pad of pads){
+ pad.onpointerdown=e=>{
+   if(e.pointerType!=='touch'){
+     if(!result.className)result.textContent='Браузер видит мышь или перо. Для проверки нужны два касания пальцами.'
+     return
+   }
+   e.preventDefault()
+   pad.setPointerCapture(e.pointerId)
+   touches.set(e.pointerId,pad)
+   redraw()
+ }
+ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+   touches.delete(e.pointerId)
+   redraw()
+ }
+}
+document.querySelector('button').onclick=()=>{touches.clear();result.className='';redraw()}
+window.onblur=()=>{touches.clear();redraw()}
+document.querySelector('main').oncontextmenu=e=>e.preventDefault()
+</script>
+</body></html>
