@@ -211,14 +211,34 @@ function shuffle(items){
   }
   return a
 }
-function player(hp){return {hp,deck:[],combo:0,hits:0,errors:0,damage:0}}
+function player(hp){return {hp,deck:[],orders:new Map(),combo:0,hits:0,errors:0,damage:0}}
+function answerOrder(previous){
+  const order=shuffle([0,1,2,3])
+  if(!previous)return order
+  // Rotate any answers that landed on their previous buttons.
+  const fixed=order.map((_,i)=>i).filter(i=>order[i]===previous[i])
+  if(fixed.length===1)fixed.push((fixed[0]+1+Math.floor(Math.random()*3))%4)
+  for(let i=1;i<fixed.length;i++){
+    const a=fixed[i-1],b=fixed[i]
+    ;[order[a],order[b]]=[order[b],order[a]]
+  }
+  return order
+}
 function deal(p,questions,now){
   if(!p.deck.length){
     p.deck=shuffle(questions)
-    if(p.deck.length>1&&p.deck.at(-1)===p.q)p.deck.unshift(p.deck.pop())
+    // Prefer a new opener and avoid immediately repeating the last question.
+    const last=p.deck.length-1
+    const allowed=q=>q!==p.q&&(last<2||q!==p.opener)
+    if(!allowed(p.deck[last])){
+      const next=p.deck.findIndex(allowed)
+      if(next>=0)[p.deck[last],p.deck[next]]=[p.deck[next],p.deck[last]]
+    }
+    p.opener=p.deck[last]
   }
   p.q=p.deck.pop()
-  p.order=shuffle([0,1,2,3])
+  p.order=answerOrder(p.orders.get(p.q))
+  p.orders.set(p.q,p.order)
   p.start=now
   p.missed=new Set()
   p.locked=false

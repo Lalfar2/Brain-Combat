@@ -4,6 +4,40 @@ const {pathToFileURL}=require('node:url')
 const assert=require('node:assert/strict')
 const {player,answer,deal,validate}=require('./game')
 const demo=require('./demo.json')
+// Three missed rounds, then a clean round through the final blow.
+for(const size of [1,2,10]){
+ const questions=demo.questions.slice(0,size).map((q,i)=>({...q,correct:i%4}))
+ const left=player(100),right=player(100),previous=new Map()
+ deal(right,questions,0)
+ const untouched=right.order.slice()
+ let last,opener
+ for(let round=0;round<3;round++){
+   const seen=new Set()
+   for(let j=0;j<size;j++){
+     deal(left,questions,0)
+     if(size>1)assert.notEqual(left.q,last)
+     if(j===0&&size>2)assert.notEqual(left.q,opener)
+     if(j===0)opener=left.q
+     last=left.q
+     seen.add(left.q)
+     assert.deepEqual([...left.order].sort(),[0,1,2,3])
+     const old=previous.get(left.q)
+     if(old)assert.ok(left.order.every((v,k)=>v!==old[k]))
+     previous.set(left.q,left.order.slice())
+     const slot=left.order.indexOf(left.q.correct)
+     assert.equal(answer(left,right,left.order[(slot+1)%4],300),-1)
+     assert.equal(answer(left,right,left.order[slot],600),0)
+     assert.equal(right.hp,100)
+   }
+   assert.equal(seen.size,size)
+ }
+ for(let i=0;i<10&&right.hp;i++){
+   deal(left,questions,0)
+   assert.ok(answer(left,right,left.q.correct,500)>0)
+ }
+ assert.equal(right.hp,0)
+ assert.deepEqual(right.order,untouched)
+}
 const a=player(100),b=player(1000)
 for(let i=0;i<6;i++){
  deal(a,demo.questions,0)
